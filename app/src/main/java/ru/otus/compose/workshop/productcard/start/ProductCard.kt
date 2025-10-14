@@ -212,26 +212,30 @@ fun ColorControls(
         ) {
             state.colors.forEachIndexed { index, colorState ->
                 Box(
-                    modifier = Modifier
-                        .clip(CircleShape)
-                        .then(
-                            if (index == state.currentColor) {
-                                Modifier.border(
-                                    width = 2.dp,
-                                    color = if (colorState.outOfStock) {
-                                        MaterialTheme.colorScheme.error
-                                    } else {
-                                        MaterialTheme.colorScheme.primary
-                                    },
-                                    shape = CircleShape,
-                                )
-                            } else {
-                                Modifier
-                            }
-                        )
-                        .size(30.dp)
-                        .clickable { onColorClicked(index) }
+                    modifier = Modifier.size(30.dp)
                 ) {
+                    Spacer(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .then(
+                                if (index == state.currentColor) {
+                                    Modifier.border(
+                                        width = 2.dp,
+                                        color = if (colorState.outOfStock) {
+                                            MaterialTheme.colorScheme.error
+                                        } else {
+                                            MaterialTheme.colorScheme.primary
+                                        },
+                                        shape = CircleShape,
+                                    )
+                                } else {
+                                    Modifier
+                                }
+                            )
+                            .size(30.dp)
+                            .clickable { onColorClicked(index) }
+                    )
+
                     Spacer(
                         modifier = Modifier
                             .padding(5.dp)
