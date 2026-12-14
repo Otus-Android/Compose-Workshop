@@ -25,3 +25,19 @@
 
 8. Работа с анимациями
 Реализация анимаций для оживления интерфейса и повышения интерактивности. Пакет `ru.otus.compose.workshop.productcard`
+
+9. Шейдеры: Spotlight
+AGSL-шейдер «прожектор» поверх готовой карточки товара: `RuntimeShader` + `graphicsLayer` + `RenderEffect`, время для анимации через `withFrameNanos` (`ShaderTime.kt`). Пакет `ru.otus.compose.workshop.shaders.spotlight`
+
+10. Шейдеры: Glitch
+AGSL-шейдер глитча поверх готовой карточки товара, таймлайн вспышек через `LaunchedEffect` + `withFrameNanos` (`GlitchState.kt`). Пакет `ru.otus.compose.workshop.shaders.glitch`
+
+Примеры с шейдерами работают на Android 13+ (API 33): на более старых версиях показывается карточка без эффекта.
+
+## Запуск
+
+При старте открывается меню с тремя заданиями: Product card, Spotlight, Glitch. У каждого задания две версии:
+- **Start** — заготовка для live coding;
+- **Finish** — готовое решение.
+
+Нужны JDK 17+ и Android SDK Platform 37.2 (Android Studio скачает её сама).

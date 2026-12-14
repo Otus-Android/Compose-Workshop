@@ -1,41 +1,31 @@
 package ru.otus.compose.workshop
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.material3.Surface
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import ru.otus.compose.workshop.productcard.finish.ProductCard
-import ru.otus.compose.workshop.productcard.finish.ProductCardStateCreator
+import ru.otus.compose.workshop.shaders.glitch.finish.GlitchScreen as GlitchFinish
+import ru.otus.compose.workshop.shaders.glitch.start.GlitchScreen as GlitchStart
+import ru.otus.compose.workshop.productcard.finish.ProductCardScreen as ProductCardFinish
+import ru.otus.compose.workshop.productcard.start.ProductCardScreen as ProductCardStart
+import ru.otus.compose.workshop.shaders.spotlight.finish.SpotlightScreen as SpotlightFinish
+import ru.otus.compose.workshop.shaders.spotlight.start.SpotlightScreen as SpotlightStart
 
 @Composable
 fun ComposeWorkshopApp() {
-    Surface {
-        var selectedImage by remember { mutableIntStateOf(0) }
-        var selectedColor by remember { mutableIntStateOf(0) }
-        var selectedSize by remember { mutableIntStateOf(2) }
-        var isLiked by remember { mutableStateOf(false) }
+    var example by rememberSaveable { mutableStateOf<WorkshopExample?>(null) }
 
-        ProductCard(
-            modifier = Modifier
-                .systemBarsPadding()
-                .fillMaxSize(),
-            state = ProductCardStateCreator.create(selectedImage, selectedColor, selectedSize, isLiked),
-            onColorClicked = { newColor ->
-                selectedColor = newColor
-                selectedImage = newColor
-            },
-            onSizeClicked = { newSize ->
-                selectedSize = newSize
-            },
-            onLiked = { newIsLiked ->
-                isLiked = !newIsLiked
-            }
-        )
+    BackHandler(enabled = example != null) { example = null }
+
+    when (example) {
+        null -> ExerciseLauncher(onSelect = { example = it })
+        WorkshopExample.ProductCardStart -> ProductCardStart()
+        WorkshopExample.ProductCardFinish -> ProductCardFinish()
+        WorkshopExample.SpotlightStart -> SpotlightStart()
+        WorkshopExample.SpotlightFinish -> SpotlightFinish()
+        WorkshopExample.GlitchStart -> GlitchStart()
+        WorkshopExample.GlitchFinish -> GlitchFinish()
     }
 }
